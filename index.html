@@ -572,6 +572,11 @@
         <button type="button" class="btn-primary" onclick="saveTeacherSettings()">💾 Lưu cài đặt</button>
         <button type="button" class="btn-secondary" onclick="testGoogleSheet()" style="border-color:#22c55e; color:#86efac;">🧪 Gửi thử 1 dòng mẫu (Team 1) vào Sheets</button>
         <button type="button" class="btn-secondary" onclick="exportLocalCSV()">📥 Xuất kết quả máy này (Excel CSV)</button>
+        <div id="csvFallback" style="display:none;">
+          <a id="csvDownload" class="btn-secondary" style="display:none;text-align:center;" >Tải lại file CSV</a>
+          <textarea id="csvText" readonly style="width:100%;height:100px;margin-top:8px;" onclick="this.select()"></textarea>
+          <button type="button" class="btn-secondary" onclick="copyCSV()">Sao chép dữ liệu CSV</button>
+        </div>
         <button type="button" class="btn-secondary" onclick="clearLocalHistory()" style="color:#fca5a5;">🗑️ Xóa lịch sử lưu trên máy</button>
         <button type="button" class="btn-secondary" onclick="closeTeacherModal()">Đóng</button>
       </div>
@@ -786,7 +791,8 @@ const BASE_QUESTIONS = [
 const memStore = {};
 function safeGet(key) {
   try {
-    return window.localStorage ? window.localStorage.getItem(key) : (memStore[key] || null);
+    if (Object.prototype.hasOwnProperty.call(memStore, key)) return memStore[key];
+    return window.localStorage ? window.localStorage.getItem(key) : null;
   } catch (e) {
     return memStore[key] || null;
   }
@@ -798,7 +804,7 @@ function safeSet(key, val) {
   } catch (e) {}
 }
 function safeRemove(key) {
-  delete memStore[key];
+  memStore[key] = null;
   try {
     if (window.localStorage) window.localStorage.removeItem(key);
   } catch (e) {}
@@ -1250,7 +1256,7 @@ function finishQuiz(timedOut) {
 
 function saveLocalRecord(rec) {
   try {
-    const arr = JSON.parse(safeGet("vs10_team_history") || "[]");
+    const arr = readHistory();
     arr.push(rec);
     safeSet("vs10_team_history", JSON.stringify(arr));
   } catch (e) {}
@@ -1275,12 +1281,12 @@ function sendToGoogleSheet(rec) {
       method: "POST",
       mode: "no-cors",
       redirect: "follow",
-      keepalive: true,
+      
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify(rec)
     }).then(function() {
-      badge.className = "sync-badge ok";
-      badge.innerText = "☁️ Đã gửi điểm (" + rec.team + ") về Google Sheets của GV!";
+      badge.className = "sync-badge";
+      badge.innerText = "☁️ Đã gửi yêu cầu (" + rec.team + ") • Chưa xác nhận ghi vào Sheets.";
     }).catch(function() {
       badge.className = "sync-badge";
       badge.innerText = "⚠️ Mạng yếu chưa gửi được • Bấm gửi lại hoặc sao chép gửi Zalo GV";
@@ -1399,8 +1405,7 @@ function unlockTeacher() {
     document.getElementById("teacherPanel").style.display = "block";
     document.getElementById("scriptUrlInput").value = getScriptUrl();
     document.getElementById("shuffleToggle").checked = getShuffleEnabled();
-    let arr = [];
-    try { arr = JSON.parse(safeGet("vs10_team_history") || "[]"); } catch (e) {}
+    const arr = readHistory();
     document.getElementById("localCount").innerText = String(arr.length);
     renderLocalTeamSummary(arr);
   } else {
@@ -1443,31 +1448,58 @@ function testGoogleSheet() {
     headers: { "Content-Type": "text/plain;charset=utf-8" },
     body: JSON.stringify(sample)
   }).then(function() {
-    showToast("✅ Đã gửi thử! Mở Google Sheets xem dòng 10A1 - Team 1 nhé.");
+    showToast("Đã gửi yêu cầu thử. Kiểm tra dòng 10A1 - Team 1 trong Sheets để xác nhận.");
   }).catch(function() {
     showToast("❌ Lỗi mạng khi gửi thử!");
   });
 }
 
+function readHistory() {
+  try {
+    const data = JSON.parse(safeGet("vs10_team_history") || "[]");
+    return Array.isArray(data) ? data.filter(r => r && typeof r === "object") : [];
+  } catch (e) { return []; }
+}
 function exportLocalCSV() {
-  let arr = [];
-  try { arr = JSON.parse(safeGet("vs10_team_history") || "[]"); } catch (e) {}
-  if (!arr.length) { showToast("Chưa có dữ liệu lưu trên máy này!"); return; }
+  const arr = readHistory();
+  if (!arr.length) { showToast("Chưa có dữ liệu trên máy này. Hãy nộp bài trước!"); return; }
   const header = ["Thời gian nộp", "Họ và tên", "Lớp", "Đội (Team)", "Số câu đúng", "Tổng câu", "Điểm (10)", "Thời gian làm", "Chuỗi đúng"];
-  const rows = arr.map(function(r) {
-    return [r.timestamp, r.name, r.rawClass || r.className, r.team || "", r.correct, r.total, r.score, r.time, r.bestStreak];
-  });
-  const csv = "\uFEFF" + [header].concat(rows).map(function(row) {
-    return row.map(function(v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(",");
-  }).join("\n");
-  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "Ket_qua_Team_Activity2_Tieng_Anh_10.csv";
-  a.click();
+  const rows = arr.map(r => [r.timestamp, r.name, r.rawClass || r.className, r.team, r.correct, r.total, r.score, r.time, r.bestStreak]);
+  const csv = "\uFEFF" + [header].concat(rows).map(row => row.map(v => {
+    let text = String(v == null ? "" : v);
+    if (/^[=+@\-\t\r]/.test(text)) text = "'" + text;
+    return '"' + text.replace(/"/g, '""') + '"';
+  }).join(",")).join("\r\n");
+  const filename = "Ket_qua_Team_Activity2_Tieng_Anh_10.csv";
+  const panel = document.getElementById("csvFallback");
+  panel.style.display = "block";
+  document.getElementById("csvText").value = csv.slice(1);
+  try {
+    const blob = new Blob([csv], {type: "text/csv;charset=utf-8"});
+    const link = document.getElementById("csvDownload");
+    if (link.dataset.objectUrl) URL.revokeObjectURL(link.dataset.objectUrl);
+    const url = URL.createObjectURL(blob);
+    link.dataset.objectUrl = url;
+    link.href = url;
+    link.download = filename;
+    link.style.display = "block";
+    link.click();
+    showToast("Đã tạo CSV. Nếu chưa tải, dùng liên kết hoặc sao chép bên dưới.");
+  } catch (e) { showToast("Không thể tải file. Hãy sao chép dữ liệu bên dưới."); }
 }
 
+async function copyCSV() {
+  const ta = document.getElementById("csvText");
+  try { await navigator.clipboard.writeText(ta.value); showToast("Đã sao chép CSV!"); }
+  catch (e) { ta.focus(); ta.select(); showToast("Hãy chọn Sao chép trong trình duyệt."); }
+}
 function clearLocalHistory() {
+  document.getElementById("csvFallback").style.display = "none";
+  document.getElementById("csvText").value = "";
+  const link = document.getElementById("csvDownload");
+  if (link.dataset.objectUrl) URL.revokeObjectURL(link.dataset.objectUrl);
+  delete link.dataset.objectUrl;
+  link.removeAttribute("href");
   safeRemove("vs10_team_history");
   document.getElementById("localCount").innerText = "0";
   renderLocalTeamSummary([]);
