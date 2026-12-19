@@ -580,7 +580,7 @@
 </div>
 
 <script>
-const DEFAULT_GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyvtk2v7C_6Zs_s_bT0zgHhAtp2w0r1UVmSbyj1lGhVm7IoXnma6pgJKvqE7PeBsd7C/exec";
+const DEFAULT_GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzROrNjriakKZkj_X-f0WrjoBy-W_Vdlq1ld8qEVjD38kIRefGvt4kzZNZn1nUmHlJ7Mg/exec";
 const TEACHER_PASSCODE = "1234";
 const TOTAL_SECONDS = 8 * 60; // 8 phút
 
@@ -823,7 +823,7 @@ let startTimestamp = 0;
 let lastResultSummary = null;
 
 function getScriptUrl() {
-  const saved = (safeGet("vs10_team_script_url_v2") || "").trim();
+  const saved = (safeGet("vs10_team_script_url_v3") || "").trim();
   return saved || DEFAULT_GOOGLE_SCRIPT_URL;
 }
 function getShuffleEnabled() {
@@ -1342,7 +1342,7 @@ function sendToGoogleSheet(rec) {
         // Trường hợp Apps Script bản cũ chưa có doGet -> gửi dự phòng bằng Form ẩn POST
         submitHiddenForm(url, rec);
         badge.className = "sync-badge ok";
-        badge.innerText = "☁️ Đã đẩy điểm qua kênh dự phòng (" + rec.team + ") • GV kiểm tra Sheet nhé!";
+        badge.innerText = "☁️ Đã gửi điểm (" + rec.team + ") qua kênh dự phòng • GV kiểm tra Sheet nhé!";
       }
     })
     .catch(function() {
@@ -1477,7 +1477,7 @@ function unlockTeacher() {
 function saveTeacherSettings() {
   const url = document.getElementById("scriptUrlInput").value.trim();
   const shuf = document.getElementById("shuffleToggle").checked;
-  safeSet("vs10_team_script_url_v2", url);
+  safeSet("vs10_team_script_url_v3", url);
   safeSet("vs10_team_shuffle", String(shuf));
   showToast("💾 Đã lưu cài đặt!");
   closeTeacherModal();
@@ -1514,7 +1514,7 @@ function testGoogleSheet() {
         showToast("❌ Lỗi Script: " + parsed.message);
       } else {
         submitHiddenForm(url, sample);
-        showToast("⚠️ Script bản cũ chưa trả lời JSON (đã gửi thử Form POST). Hãy cập nhật mã Script mới!");
+        showToast(txt.indexOf("doGet") !== -1 ? "⚠️ Bản triển khai chưa cập nhật Phiên bản mới có doGet (đã gửi thử Form POST)." : "⚠️ Script chưa trả lời JSON (đã gửi thử Form POST). Kiểm tra quyền Anyone & Phiên bản mới!");
       }
     })
     .catch(function() {
