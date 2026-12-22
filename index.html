@@ -601,6 +601,106 @@
     .bd-tc-name { font-size: 1.05rem; }
   }
 
+
+  .sync-badge.warn {
+    background: rgba(245, 158, 11, 0.18); color: #fde68a; border-color: rgba(245, 158, 11, 0.5);
+  }
+  .sync-badge.err {
+    background: rgba(239, 68, 68, 0.18); color: #fecaca; border-color: rgba(239, 68, 68, 0.5);
+  }
+
+  /* QR Popup Modal */
+  .qr-modal {
+    width: 100%; max-width: 480px;
+    background: linear-gradient(160deg, #0b1631 0%, #162952 100%);
+    border: 2px solid #f59e0b; border-radius: 22px;
+    padding: 18px 18px 16px; text-align: center;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    max-height: 94vh; overflow-y: auto;
+  }
+  .qr-modal.tv-big {
+    max-width: 720px;
+    padding: 22px 26px 20px;
+  }
+  .qr-modal-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    margin-bottom: 12px; text-align: left;
+  }
+  .qr-modal-head h3 { margin: 0; font-size: 1.15rem; color: #fde68a; }
+  .qr-modal-head p { margin: 2px 0 0; font-size: 0.78rem; color: #93c5fd; font-weight: 600; }
+  .qr-white-frame {
+    background: #ffffff; border-radius: 18px; padding: 14px;
+    display: inline-flex; flex-direction: column; align-items: center;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    margin: 2px auto 12px; max-width: 100%;
+  }
+  .qr-white-frame img {
+    width: 260px; max-width: 72vw; height: auto; display: block;
+    image-rendering: pixelated;
+  }
+  .qr-modal.tv-big .qr-white-frame img {
+    width: 390px; max-width: 68vh;
+  }
+  .qr-scan-cap {
+    margin-top: 6px; font-size: 0.86rem; font-weight: 900; color: #0f172a;
+    letter-spacing: 0.2px;
+  }
+  .qr-steps {
+    text-align: left; background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(148, 197, 255, 0.2); border-radius: 12px;
+    padding: 9px 12px; margin-bottom: 10px; font-size: 0.82rem; line-height: 1.48;
+    color: #e2e8f0;
+  }
+  .qr-url-box {
+    background: rgba(2, 6, 23, 0.75); border: 1px solid rgba(148, 197, 255, 0.25);
+    border-radius: 10px; padding: 7px 10px; font-size: 0.75rem;
+    color: #93c5fd; word-break: break-all; margin-bottom: 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .qr-actions {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+  }
+  .qr-btn {
+    border: 1.5px solid rgba(255,255,255,0.22);
+    background: rgba(255,255,255,0.08); color: #f8fafc;
+    border-radius: 11px; padding: 9px 10px; font-size: 0.82rem; font-weight: 800;
+    cursor: pointer;
+  }
+  .qr-btn.primary {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    color: #0f172a; border-color: #f59e0b;
+  }
+  .qr-btn:active { transform: scale(0.96); }
+
+  /* Teacher Diagnostic Box & URL Status */
+  .url-status-line {
+    font-size: 0.75rem; margin-top: 5px; color: #94a3b8;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .mini-link-btn {
+    border: none; background: transparent; color: #67e8f9;
+    font-size: 0.75rem; font-weight: 800; cursor: pointer; text-decoration: underline; padding: 0;
+  }
+  .diag-box {
+    display: none; margin-top: 10px; border-radius: 12px;
+    padding: 10px 12px; font-size: 0.8rem; line-height: 1.45;
+    background: rgba(15, 23, 42, 0.85); border: 1.5px solid rgba(148, 197, 255, 0.28);
+    color: #e2e8f0; word-break: break-word;
+  }
+  .diag-box.ok { border-color: #22c55e; background: rgba(20, 83, 45, 0.35); color: #dcfce7; }
+  .diag-box.warn { border-color: #f59e0b; background: rgba(120, 53, 15, 0.38); color: #fef3c7; }
+  .diag-box.err { border-color: #ef4444; background: rgba(127, 29, 29, 0.38); color: #fee2e2; }
+
+  /* Other-class banner on Live Scoreboard */
+  .bd-other-hint {
+    display: none; margin-bottom: 10px;
+    background: rgba(245, 158, 11, 0.16);
+    border: 1.5px solid rgba(245, 158, 11, 0.55);
+    color: #fde68a; border-radius: 13px;
+    padding: 9px 13px; font-size: 0.84rem; font-weight: 700;
+    justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+
   #confetti {
     position: fixed; inset: 0; pointer-events: none; z-index: 150; display: none;
   }
@@ -616,8 +716,9 @@
   <!-- SCREEN 1: START -->
   <section class="screen active" id="screenStart">
     <div class="top-mini">
-      <span class="school-pill">📚 English 10 • Activity 2 (Team Battle)</span>
-      <div style="display:flex; gap:6px;">
+      <span class="school-pill">📚 English 10 • Act 2</span>
+      <div style="display:flex; gap:5px;">
+        <button type="button" class="icon-btn" onclick="openQrModal()" style="border-color:#f59e0b; color:#fde68a;">📱 QR</button>
         <button type="button" class="icon-btn" onclick="openBoardScreen()" style="border-color:#22d3ee; color:#a5f3fc;">🏆 BXH</button>
         <button type="button" class="icon-btn" id="soundBtn1" onclick="toggleSound()">🔊</button>
         <button type="button" class="icon-btn" onclick="openTeacherModal()">⚙️ GV</button>
@@ -825,10 +926,16 @@
         <button type="button" class="bd-chip" data-bcls="ALL" onclick="setBoardClass('ALL', this)">Tất cả</button>
         <button type="button" class="bd-chip live-on" id="bdAutoBtn" onclick="toggleBoardAuto()">⏸ Tự động 5s</button>
         <button type="button" class="bd-chip" onclick="fetchFullBoard(true)">🔄 Làm mới</button>
+        <button type="button" class="bd-chip" onclick="openQrModal(true)" style="border-color:#f59e0b; color:#fde68a;">📱 QR</button>
         <button type="button" class="bd-chip" id="bdDemoBtn" onclick="toggleBoardDemo()">🧪 Demo</button>
         <button type="button" class="bd-chip" onclick="toggleBoardFullscreen()">⛶</button>
         <button type="button" class="bd-chip" onclick="closeBoardScreen()">← Quay lại</button>
       </div>
+    </div>
+
+    <div class="bd-other-hint" id="bdOtherHint">
+      <span id="bdOtherHintText"></span>
+      <button type="button" class="bd-chip active" onclick="setBoardClass('ALL', document.querySelector('[data-bcls=&quot;ALL&quot;]'))">Xem Tất cả</button>
     </div>
 
     <div class="bd-kpis">
@@ -906,6 +1013,10 @@
       <div class="field">
         <label>🔗 Google Apps Script URL (đã gắn sẵn link của cô)</label>
         <input type="url" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec">
+        <div class="url-status-line">
+          <span id="urlSourceLabel">Đang dùng link mặc định</span>
+          <button type="button" class="mini-link-btn" onclick="resetDefaultScriptUrl()">↺ Khôi phục link mặc định</button>
+        </div>
       </div>
 
       <div class="switch-row">
@@ -923,7 +1034,9 @@
       <div style="display:flex; flex-direction:column; gap:8px; margin-top:14px;">
         <button type="button" class="btn-board-entry" style="margin-top:0;" onclick="closeTeacherModal(); openBoardScreen();">🏆 Mở Bảng Tổng điểm 4 Đội (Live)</button>
         <button type="button" class="btn-primary" onclick="saveTeacherSettings()">💾 Lưu cài đặt</button>
+        <button type="button" class="btn-secondary" onclick="diagnoseScript()" style="border-color:#38bdf8; color:#bae6fd;">🩺 Kiểm tra kết nối &amp; chẩn đoán lỗi BXH</button>
         <button type="button" class="btn-secondary" onclick="testGoogleSheet()" style="border-color:#22c55e; color:#86efac;">🧪 Gửi thử 1 dòng mẫu (Team 1) vào Sheets</button>
+        <div class="diag-box" id="teacherDiagBox"></div>
         <button type="button" class="btn-secondary" onclick="exportLocalCSV()">📥 Xuất kết quả máy này (Excel CSV)</button>
         <button type="button" class="btn-secondary" onclick="clearLocalHistory()" style="color:#fca5a5;">🗑️ Xóa lịch sử lưu trên máy</button>
         <button type="button" class="btn-secondary" onclick="closeTeacherModal()">Đóng</button>
@@ -932,8 +1045,44 @@
   </div>
 </div>
 
+<!-- QR CODE MODAL (EMBEDDED OFFLINE BASE64) -->
+<div class="modal-bg" id="qrModal" onclick="if(event.target===this)closeQrModal();">
+  <div class="qr-modal" id="qrModalCard">
+    <div class="qr-modal-head">
+      <div>
+        <h3>📱 MÃ QR THAM GIA — ACTIVITY 2</h3>
+        <p>Vocabulary Team Sprint • Units 3, 4 &amp; 5 (15 câu • 8 phút)</p>
+      </div>
+      <div style="display:flex; gap:6px; flex-shrink:0;">
+        <button type="button" class="icon-btn" id="qrZoomBtn" onclick="toggleQrZoom()">⛶ Phóng to</button>
+        <button type="button" class="icon-btn" onclick="closeQrModal()">✖</button>
+      </div>
+    </div>
+
+    <div class="qr-white-frame">
+      <img src="data:image/png;base64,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" alt="Mã QR truy cập Vocabulary Team Sprint Activity 2">
+      <div class="qr-scan-cap">QUÉT MÃ BẰNG CAMERA HOẶC ZALO</div>
+    </div>
+
+    <div class="qr-steps">
+      <strong>1.</strong> Mở Camera điện thoại (hoặc Zalo → mở bằng Chrome/Safari nếu chậm).<br>
+      <strong>2.</strong> Chọn đúng <strong>Đội (Team 1–4)</strong>, nhập Họ tên và Lớp (VD: 10A8).<br>
+      <strong>3.</strong> Làm đủ 15 câu → bấm <strong>Nộp bài</strong> để cộng điểm trực tiếp vào BXH.
+    </div>
+
+    <div class="qr-url-box" id="qrStudentUrl">https://nguyentranbong-maker.github.io/gamesreviewtienganh10-activity2./</div>
+
+    <div class="qr-actions">
+      <button type="button" class="qr-btn primary" onclick="copyQrStudentLink()">📋 Chép link HS</button>
+      <button type="button" class="qr-btn" onclick="copyBoardTvLink()">📺 Chép link BXH TV</button>
+    </div>
+  </div>
+</div>
+
 <script>
 const DEFAULT_GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzROrNjriakKZkj_X-f0WrjoBy-W_Vdlq1ld8qEVjD38kIRefGvt4kzZNZn1nUmHlJ7Mg/exec";
+const STUDENT_APP_URL = "https://nguyentranbong-maker.github.io/gamesreviewtienganh10-activity2./";
+const BOARD_TV_URL = STUDENT_APP_URL + "?view=board";
 const TEACHER_PASSCODE = "1234";
 const TOTAL_SECONDS = 8 * 60; // 8 phút
 
@@ -1665,13 +1814,44 @@ function buildSaveQuery(rec) {
   return params.toString();
 }
 
+function fetchWithTimeout(url, timeoutMs) {
+  const ms = timeoutMs || 12000;
+  if (typeof AbortController !== "undefined") {
+    const ctrl = new AbortController();
+    const tid = setTimeout(function() { ctrl.abort(); }, ms);
+    return fetch(url, { method: "GET", redirect: "follow", cache: "no-store", signal: ctrl.signal })
+      .finally(function() { clearTimeout(tid); });
+  }
+  return fetch(url, { method: "GET", redirect: "follow", cache: "no-store" });
+}
+
+function classifyScriptText(txt) {
+  const raw = String(txt || "");
+  const low = raw.toLowerCase();
+  if (low.indexOf("accounts.google.com") !== -1 || low.indexOf("servicelogin") !== -1 || low.indexOf("sign in") !== -1 || low.indexOf("đăng nhập") !== -1) {
+    return { kind: "auth", msg: "Apps Script đang yêu cầu đăng nhập Google — hãy đổi 'Ai có quyền truy cập' thành 'Bất kỳ ai' (Anyone)." };
+  }
+  if (low.indexOf("script function not found: doget") !== -1) {
+    return { kind: "nodoget", msg: "Bản triển khai hiện tại chưa có hàm doGet — hãy dán mã mới rồi Triển khai → Quản lý bản triển khai → Phiên bản mới." };
+  }
+  if (low.indexOf("exception:") !== -1 || low.indexOf("referenceerror") !== -1 || low.indexOf("typeerror") !== -1 || low.indexOf("syntaxerror") !== -1) {
+    const clean = raw.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 140);
+    return { kind: "exception", msg: "Lỗi mã Apps Script: " + clean };
+  }
+  if (low.indexOf("<html") !== -1 || low.indexOf("<!doctype") !== -1) {
+    const clean = raw.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 120);
+    return { kind: "html", msg: "Apps Script trả về trang HTML thay vì JSON (kiểm tra link /exec & quyền 'Bất kỳ ai'). " + clean };
+  }
+  return { kind: "nonjson", msg: "Phản hồi không phải JSON hợp lệ: " + raw.trim().slice(0, 100) };
+}
+
 function sendToGoogleSheet(rec) {
   const url = getScriptUrl().trim();
   const badge = document.getElementById("syncBadge");
   const resendBtn = document.getElementById("resendBtn");
   if (!url) {
-    badge.className = "sync-badge";
-    badge.innerText = "📱 Đã lưu kết quả trên máy • Bấm nút bên dưới để gửi cho GV";
+    badge.className = "sync-badge warn";
+    badge.innerText = "📱 Chưa cấu hình Apps Script • Bấm 'Sao chép kết quả' gửi GV";
     if (resendBtn) resendBtn.style.display = "none";
     return;
   }
@@ -1681,43 +1861,41 @@ function sendToGoogleSheet(rec) {
   if (ltc) ltc.style.display = "none";
   if (resendBtn) resendBtn.style.display = "none";
 
-  const fullGetUrl = url + (url.indexOf("?") === -1 ? "?" : "&") + buildSaveQuery(rec);
+  const fullGetUrl = url + (url.indexOf("?") === -1 ? "?" : "&") + buildSaveQuery(rec) + "&t=" + Date.now();
 
-  fetch(fullGetUrl, { method: "GET", redirect: "follow" })
+  fetchWithTimeout(fullGetUrl, 12000)
     .then(function(res) { return res.text(); })
     .then(function(txt) {
       let parsed = null;
       try { parsed = JSON.parse(txt); } catch (e) {}
-      if (parsed && parsed.status === "ok") {
+      if (parsed && parsed.status === "ok" && parsed.row) {
         badge.className = "sync-badge ok";
         badge.innerText = "✅ Đã ghi thành công vào dòng " + parsed.row + " (" + (parsed.sheetName || "Google Sheets") + ")!";
         if (parsed.teams && Array.isArray(parsed.teams)) {
           renderLiveTeamBoard(parsed, rec.team, rec.rawClass);
         } else {
-          showLiveTeamUpgradeHint();
+          showLiveTeamUpgradeHint("Đã ghi điểm dòng " + parsed.row + ", nhưng Apps Script chưa cập nhật hàm tính tổng điểm 4 đội (thiếu trường teams).");
         }
       } else if (parsed && parsed.status === "error") {
-        badge.className = "sync-badge";
-        badge.innerText = "❌ Lỗi Apps Script: " + parsed.message;
+        badge.className = "sync-badge err";
+        badge.innerText = "❌ Lỗi Apps Script: " + (parsed.message || "Không xác định");
         if (resendBtn) resendBtn.style.display = "block";
       } else {
-        // Trường hợp Apps Script bản cũ chưa có doGet -> gửi dự phòng bằng Form ẩn POST
+        const info = classifyScriptText(txt);
         submitHiddenForm(url, rec);
-        badge.className = "sync-badge ok";
-        badge.innerText = "☁️ Đã gửi điểm (" + rec.team + ") qua kênh dự phòng • GV kiểm tra Sheet nhé!";
+        badge.className = "sync-badge warn";
+        badge.innerText = "⚠️ Chưa xác nhận được Sheet đã ghi! (" + info.msg + ") • Đã gửi thử Form POST dự phòng — GV mở Sheet kiểm tra hoặc bấm ⚙️ GV → Kiểm tra kết nối.";
+        if (resendBtn) resendBtn.style.display = "block";
       }
     })
-    .catch(function() {
-      // Nếu trình duyệt/Zalo chặn đọc phản hồi CORS -> gửi bằng Form ẩn vào iframe (không bị CORS)
-      const ok = submitHiddenForm(url, rec);
-      if (ok) {
-        badge.className = "sync-badge ok";
-        badge.innerText = "☁️ Đã gửi điểm (" + rec.team + ") qua kênh Form dự phòng!";
-      } else {
-        badge.className = "sync-badge";
-        badge.innerText = "⚠️ Mạng yếu chưa gửi được • Bấm gửi lại hoặc sao chép gửi Zalo GV";
-        if (resendBtn) resendBtn.style.display = "block";
-      }
+    .catch(function(err) {
+      submitHiddenForm(url, rec);
+      const isAbort = err && err.name === "AbortError";
+      badge.className = "sync-badge warn";
+      badge.innerText = isAbort
+        ? "⚠️ Mạng quá chậm (quá 12s) — chưa xác nhận được ghi điểm. Đã gửi thử Form POST, em kiểm tra lại hoặc Sao chép gửi Zalo cô nhé!"
+        : "⚠️ Không đọc được phản hồi từ Google Sheets (có thể do Zalo chặn CORS, mạng yếu hoặc chưa bật quyền 'Bất kỳ ai'). Đã gửi thử Form POST — GV kiểm tra Sheet hoặc bấm ⚙️ GV → Chẩn đoán!";
+      if (resendBtn) resendBtn.style.display = "block";
     });
 }
 
@@ -1807,14 +1985,14 @@ function setSortMetric(metric) {
   }
 }
 
-function showLiveTeamUpgradeHint() {
+function showLiveTeamUpgradeHint(customMsg) {
   const card = document.getElementById("liveTeamCard");
   if (!card) return;
   card.style.display = "block";
   document.getElementById("ltcTitle").innerText = "🏆 Tổng điểm & TB 4 Đội (Live)";
   document.getElementById("ltcMyBox").style.display = "none";
   document.getElementById("ltcBars").innerHTML = "";
-  document.getElementById("ltcNote").innerText = "Điểm của em đã gửi về bảng GV. Khi cô cập nhật mã Apps Script mới (triển khai Phiên bản mới), tổng điểm 4 đội sẽ hiện ngay tại đây!";
+  document.getElementById("ltcNote").innerText = customMsg || "Chưa đọc được bảng 4 đội từ Apps Script. Cô hãy cập nhật mã Apps Script mới rồi chọn Triển khai → Quản lý bản triển khai → Phiên bản mới (link QR giữ nguyên).";
 }
 
 function renderLiveTeamBoard(data, myTeam, myClass) {
@@ -1882,7 +2060,7 @@ function fetchTeamLeaderboard(showFeedback) {
   params.append("t", String(Date.now()));
   const fullUrl = url + (url.indexOf("?") === -1 ? "?" : "&") + params.toString();
 
-  fetch(fullUrl, { method: "GET", redirect: "follow" })
+  fetchWithTimeout(fullUrl, 12000)
     .then(function(res) { return res.text(); })
     .then(function(txt) {
       let parsed = null;
@@ -2110,6 +2288,8 @@ function renderFullBoard(data) {
 function fetchFullBoard(manual) {
   if (boardDemoOn) return;
   const url = getScriptUrl().trim();
+  const hintBox = document.getElementById("bdOtherHint");
+  if (hintBox) hintBox.style.display = "none";
   if (!url) {
     setBoardStatus("Chưa có đường link Google Apps Script trong Cài đặt GV.", "err");
     return;
@@ -2121,7 +2301,7 @@ function fetchFullBoard(manual) {
   params.append("t", String(Date.now()));
   const fullUrl = url + (url.indexOf("?") === -1 ? "?" : "&") + params.toString();
 
-  fetch(fullUrl, { method: "GET", redirect: "follow" })
+  fetchWithTimeout(fullUrl, 12000)
     .then(function(res) { return res.text(); })
     .then(function(txt) {
       let parsed = null;
@@ -2130,16 +2310,55 @@ function fetchFullBoard(manual) {
         lastBoardPayload = parsed;
         renderFullBoard(parsed);
         const nowStr = new Date().toLocaleTimeString("vi-VN");
-        setBoardStatus("Đang chạy trực tiếp • Cập nhật lúc " + nowStr + (manual ? " (thủ công)" : ""), "live");
-      } else {
-        setBoardStatus("Cần dán mã Apps Script mới & chọn Phiên bản mới (vẫn giữ nguyên link QR).", "err");
+        setBoardStatus("Đang chạy trực tiếp (" + (parsed.sheetName || "Google Sheets") + ") • Cập nhật lúc " + nowStr + (manual ? " (thủ công)" : ""), "live");
+
+        // Nếu lớp hiện tại = 0 bài, kiểm tra nhanh toàn bảng xem có bài ở lớp khác không
+        if (boardClass !== "ALL" && Number(parsed.totalSubmissions || 0) === 0) {
+          checkOtherClassesOnBoard(url, boardClass);
+        }
+      } else if (parsed && parsed.status === "ok" && !Array.isArray(parsed.teams)) {
+        setBoardStatus("Apps Script đang chạy bản cũ (chưa có hàm tính 4 đội).", "err");
         document.getElementById("bdBars").innerHTML =
-          '<div class="bd-empty">⚠️ Máy chủ Apps Script hiện tại chưa bật tính năng đọc <b>Tổng điểm 4 Đội</b>.<br><br>Cô chỉ cần cập nhật mã Apps Script 1 lần rồi chọn <b>Triển khai → Quản lý bản triển khai → Phiên bản mới</b> (link QR giữ nguyên).<br><br><button type="button" class="bd-chip demo-on" onclick="toggleBoardDemo()">🧪 Xem thử giao diện Demo</button></div>';
+          '<div class="bd-empty">⚠️ Apps Script trả về OK nhưng <b>thiếu danh sách 4 đội (teams)</b>.<br><br>Cô cần dán mã Apps Script mới nhất rồi vào <b>Triển khai → Quản lý bản triển khai → biểu tượng bút chì → Phiên bản mới</b>.<br><br><button type="button" class="bd-chip demo-on" onclick="toggleBoardDemo()">🧪 Xem thử Demo</button></div>';
+      } else if (parsed && parsed.status === "error") {
+        setBoardStatus("Lỗi Apps Script: " + (parsed.message || "Không xác định"), "err");
+        document.getElementById("bdBars").innerHTML =
+          '<div class="bd-empty">❌ <b>Lỗi từ Google Apps Script:</b><br>' + escHtml(parsed.message || "") + '</div>';
+      } else {
+        const info = classifyScriptText(txt);
+        setBoardStatus(info.msg, "err");
+        document.getElementById("bdBars").innerHTML =
+          '<div class="bd-empty">⚠️ <b>Không đọc được Tổng điểm 4 Đội.</b><br><br>' + escHtml(info.msg) + '<br><br><button type="button" class="bd-chip demo-on" onclick="toggleBoardDemo()">🧪 Xem thử Demo</button> <button type="button" class="bd-chip" onclick="openTeacherModal()">⚙️ Mở chẩn đoán GV</button></div>';
       }
     })
-    .catch(function() {
-      setBoardStatus("Không kết nối được mạng / Apps Script. Kiểm tra Wi-Fi hoặc quyền 'Bất kỳ ai'.", "err");
+    .catch(function(err) {
+      const isAbort = err && err.name === "AbortError";
+      setBoardStatus(isAbort ? "Quá thời gian chờ (12s) khi đọc Google Sheets." : "Không kết nối được mạng / Apps Script (kiểm tra Wi-Fi hoặc quyền 'Bất kỳ ai').", "err");
     });
+}
+
+function checkOtherClassesOnBoard(url, curClass) {
+  const params = new URLSearchParams();
+  params.append("action", "leaderboard");
+  params.append("class", "ALL");
+  params.append("dedup", boardDedup);
+  params.append("t", String(Date.now()));
+  const allUrl = url + (url.indexOf("?") === -1 ? "?" : "&") + params.toString();
+  fetchWithTimeout(allUrl, 8000)
+    .then(function(r) { return r.text(); })
+    .then(function(t) {
+      let d = null;
+      try { d = JSON.parse(t); } catch (e) {}
+      if (d && d.status === "ok" && Number(d.totalSubmissions || 0) > 0 && boardClass === curClass) {
+        const hintBox = document.getElementById("bdOtherHint");
+        const hintTxt = document.getElementById("bdOtherHintText");
+        if (hintBox && hintTxt) {
+          hintTxt.innerText = "⚠️ Lớp " + curClass + " chưa có bài nộp, nhưng toàn bảng đang có " + d.totalSubmissions + " bài ở lớp khác!";
+          hintBox.style.display = "flex";
+        }
+      }
+    })
+    .catch(function() {});
 }
 
 function renderReview(filter) {
@@ -2238,12 +2457,43 @@ function renderLocalTeamSummary(arr) {
   box.innerHTML = '<div style="font-weight:800; color:#93c5fd; margin-bottom:4px;">Tổng hợp nhanh theo Đội (máy này):</div>' + lines.join("");
 }
 
+function updateUrlSourceLabel() {
+  const lbl = document.getElementById("urlSourceLabel");
+  if (!lbl) return;
+  const saved = (safeGet("vs10_team_script_url_v3") || "").trim();
+  if (!saved || saved === DEFAULT_GOOGLE_SCRIPT_URL) {
+    lbl.innerText = "✅ Đang dùng link Apps Script mặc định của cô";
+    lbl.style.color = "#86efac";
+  } else {
+    lbl.innerText = "⚠️ Đang dùng link tùy chỉnh khác link mặc định";
+    lbl.style.color = "#fde68a";
+  }
+}
+
+function resetDefaultScriptUrl() {
+  safeRemove("vs10_team_script_url_v3");
+  document.getElementById("scriptUrlInput").value = DEFAULT_GOOGLE_SCRIPT_URL;
+  updateUrlSourceLabel();
+  setDiagBox("ok", "↺ Đã khôi phục về link Apps Script mặc định. Bấm <b>🩺 Kiểm tra kết nối</b> để xác nhận.");
+}
+
+function setDiagBox(kind, htmlMsg) {
+  const box = document.getElementById("teacherDiagBox");
+  if (!box) return;
+  box.style.display = "block";
+  box.className = "diag-box " + (kind || "");
+  box.innerHTML = htmlMsg;
+}
+
 function unlockTeacher() {
   if (document.getElementById("passInput").value.trim() === TEACHER_PASSCODE) {
     document.getElementById("teacherLock").style.display = "none";
     document.getElementById("teacherPanel").style.display = "block";
     document.getElementById("scriptUrlInput").value = getScriptUrl();
     document.getElementById("shuffleToggle").checked = getShuffleEnabled();
+    updateUrlSourceLabel();
+    const box = document.getElementById("teacherDiagBox");
+    if (box) box.style.display = "none";
     let arr = [];
     try { arr = JSON.parse(safeGet("vs10_team_history") || "[]"); } catch (e) {}
     document.getElementById("localCount").innerText = String(arr.length);
@@ -2258,21 +2508,74 @@ function saveTeacherSettings() {
   const shuf = document.getElementById("shuffleToggle").checked;
   safeSet("vs10_team_script_url_v3", url);
   safeSet("vs10_team_shuffle", String(shuf));
+  updateUrlSourceLabel();
   showToast("💾 Đã lưu cài đặt!");
   closeTeacherModal();
+}
+
+function diagnoseScript() {
+  const url = document.getElementById("scriptUrlInput").value.trim() || getScriptUrl();
+  if (!url) {
+    setDiagBox("err", "❌ Chưa có đường link Google Apps Script.");
+    return;
+  }
+  setDiagBox("", "⏳ Đang kiểm tra kết nối đọc BXH (không ghi dữ liệu rác)...");
+  const checkUrl = url + (url.indexOf("?") === -1 ? "?" : "&") + "action=leaderboard&class=ALL&dedup=none&t=" + Date.now();
+  fetchWithTimeout(checkUrl, 12000)
+    .then(function(res) { return res.text(); })
+    .then(function(txt) {
+      let parsed = null;
+      try { parsed = JSON.parse(txt); } catch (e) {}
+      if (parsed && parsed.status === "ok" && Array.isArray(parsed.teams)) {
+        const teamLine = parsed.teams.map(function(t) {
+          return t.team + ": " + t.count + " bài (Tổng " + Number(t.sum || 0).toFixed(1) + ")";
+        }).join(" • ");
+        setDiagBox(
+          "ok",
+          "✅ <strong>Kết nối Apps Script chuẩn!</strong><br>" +
+          "Tab đọc dữ liệu: <b>" + escHtml(parsed.sheetName || "Trang tính1") + "</b><br>" +
+          "Tổng số bài nộp (mọi lớp): <b>" + Number(parsed.totalSubmissions || 0) + "</b><br>" +
+          teamLine +
+          (Number(parsed.totalSubmissions || 0) === 0 ? "<br><span style='color:#fde68a;'>→ Sheet hiện chưa có dòng dữ liệu nào ở dòng 2 trở đi. Cô bấm nút <b>🧪 Gửi thử 1 dòng mẫu</b> bên dưới để test ghi thật!</span>" : "")
+        );
+      } else if (parsed && parsed.status === "ok") {
+        setDiagBox(
+          "warn",
+          "⚠️ <strong>Apps Script đang chạy bản CŨ!</strong><br>" +
+          "Đã kết nối được nhưng chưa có hàm <code>leaderboard</code> trả về danh sách 4 đội.<br>" +
+          "→ Hãy dán mã Apps Script mới nhất, bấm <b>Lưu</b>, rồi vào <b>Triển khai → Quản lý bản triển khai → biểu tượng bút chì → Phiên bản mới</b>."
+        );
+      } else if (parsed && parsed.status === "error") {
+        setDiagBox("err", "❌ <strong>Lỗi từ Apps Script:</strong><br>" + escHtml(parsed.message || ""));
+      } else {
+        const info = classifyScriptText(txt);
+        setDiagBox("err", "❌ <strong>Không đọc được JSON BXH:</strong><br>" + escHtml(info.msg));
+      }
+    })
+    .catch(function(err) {
+      const isAbort = err && err.name === "AbortError";
+      setDiagBox(
+        "err",
+        isAbort
+          ? "❌ <strong>Quá thời gian chờ (12s).</strong> Kiểm tra mạng Internet."
+          : "❌ <strong>Bị chặn kết nối / CORS / sai link.</strong> Hãy kiểm tra link <code>/exec</code> và quyền truy cập <b>Bất kỳ ai (Anyone)</b>."
+      );
+    });
 }
 
 function testGoogleSheet() {
   const url = document.getElementById("scriptUrlInput").value.trim() || getScriptUrl();
   if (!url) {
-    showToast("⚠️ Chưa có đường link Google Apps Script!");
+    setDiagBox("err", "❌ Chưa có đường link Google Apps Script!");
     return;
   }
+  const typedCls = (document.getElementById("studentClass").value || "").trim().toUpperCase();
+  const testCls = typedCls || "10A8";
   const sample = {
     timestamp: new Date().toLocaleString("vi-VN"),
-    name: "Học sinh Test (Kiểm tra Team)",
-    className: "10A1 - Team 1",
-    rawClass: "10A1",
+    name: "Học sinh Test (" + testCls + ")",
+    className: testCls + " - Team 1",
+    rawClass: testCls,
     team: "Team 1",
     correct: 15,
     total: 15,
@@ -2280,25 +2583,42 @@ function testGoogleSheet() {
     time: "01:00",
     bestStreak: 15
   };
-  showToast("☁️ Đang kiểm tra kết nối thật với Google Sheets...");
-  const fullGetUrl = url + (url.indexOf("?") === -1 ? "?" : "&") + buildSaveQuery(sample);
-  fetch(fullGetUrl, { method: "GET", redirect: "follow" })
+  setDiagBox("", "⏳ Đang gửi thử 1 dòng mẫu (Team 1 • lớp " + escHtml(testCls) + ") vào Google Sheets...");
+  const fullGetUrl = url + (url.indexOf("?") === -1 ? "?" : "&") + buildSaveQuery(sample) + "&t=" + Date.now();
+  fetchWithTimeout(fullGetUrl, 12000)
     .then(function(res) { return res.text(); })
     .then(function(txt) {
       let parsed = null;
       try { parsed = JSON.parse(txt); } catch (e) {}
-      if (parsed && parsed.status === "ok") {
-        showToast("✅ THÀNH CÔNG! Đã ghi dòng " + parsed.row + " vào Sheet: " + (parsed.sheetName || ""));
+      if (parsed && parsed.status === "ok" && parsed.row) {
+        const hasTeams = Array.isArray(parsed.teams);
+        setDiagBox(
+          hasTeams ? "ok" : "warn",
+          "✅ <strong>ĐÃ GHI THÀNH CÔNG!</strong><br>" +
+          "Dòng: <b>" + parsed.row + "</b> • Tab: <b>" + escHtml(parsed.sheetName || "Trang tính1") + "</b> • Lớp: <b>" + escHtml(testCls) + "</b><br>" +
+          (hasTeams
+            ? "Tổng bài hiện tại của lớp " + escHtml(testCls) + ": <b>" + Number(parsed.totalSubmissions || 0) + "</b>. Nhớ xóa dòng Test trong Sheet sau khi thử!"
+            : "⚠️ Nhưng thiếu mảng <code>teams</code> (Apps Script bản cũ) — BXH chưa đọc được 4 đội!")
+        );
+        showToast("✅ Đã ghi dòng " + parsed.row + " (Lớp " + testCls + ")!");
       } else if (parsed && parsed.status === "error") {
-        showToast("❌ Lỗi Script: " + parsed.message);
+        setDiagBox("err", "❌ <strong>Lỗi ghi Script:</strong> " + escHtml(parsed.message || ""));
       } else {
-        submitHiddenForm(url, sample);
-        showToast(txt.indexOf("doGet") !== -1 ? "⚠️ Bản triển khai chưa cập nhật Phiên bản mới có doGet (đã gửi thử Form POST)." : "⚠️ Script chưa trả lời JSON (đã gửi thử Form POST). Kiểm tra quyền Anyone & Phiên bản mới!");
+        const info = classifyScriptText(txt);
+        setDiagBox(
+          "err",
+          "❌ <strong>CHƯA XÁC NHẬN ĐƯỢC GHI DỮ LIỆU!</strong><br>" + escHtml(info.msg)
+        );
       }
     })
-    .catch(function() {
-      submitHiddenForm(url, sample);
-      showToast("⚠️ Trình duyệt chặn CORS (đã gửi Form POST). Mở link Script trên trình duyệt để kiểm tra quyền 'Anyone'!");
+    .catch(function(err) {
+      const isAbort = err && err.name === "AbortError";
+      setDiagBox(
+        "err",
+        isAbort
+          ? "❌ <strong>Quá thời gian chờ (12s) khi gửi thử.</strong> Kiểm tra kết nối mạng."
+          : "❌ <strong>Không kết nối được Apps Script (CORS / quyền 'Bất kỳ ai' / link sai).</strong>"
+      );
     });
 }
 
@@ -2373,6 +2693,57 @@ function stopConfetti() {
   document.getElementById("confetti").style.display = "none";
 }
 
+
+/* --- QR CODE MODAL (EMBEDDED OFFLINE BASE64) --- */
+function openQrModal(startZoomed) {
+  const modal = document.getElementById("qrModal");
+  const card = document.getElementById("qrModalCard");
+  const zBtn = document.getElementById("qrZoomBtn");
+  if (!modal) return;
+  const shouldZoom = !!startZoomed || window.innerWidth >= 900;
+  card.classList.toggle("tv-big", shouldZoom);
+  if (zBtn) zBtn.innerText = shouldZoom ? "🗗 Thu gọn" : "⛶ Phóng to";
+  modal.style.display = "flex";
+}
+
+function closeQrModal() {
+  const modal = document.getElementById("qrModal");
+  if (modal) modal.style.display = "none";
+}
+
+function toggleQrZoom() {
+  const card = document.getElementById("qrModalCard");
+  const zBtn = document.getElementById("qrZoomBtn");
+  if (!card) return;
+  const isBig = card.classList.toggle("tv-big");
+  if (zBtn) zBtn.innerText = isBig ? "🗗 Thu gọn" : "⛶ Phóng to";
+}
+
+function copyTextSafe(text, okMsg) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function() {
+      showToast(okMsg);
+    }).catch(function() { fallbackCopy(text); });
+  } else {
+    fallbackCopy(text);
+  }
+}
+
+function copyQrStudentLink() {
+  copyTextSafe(STUDENT_APP_URL, "📋 Đã sao chép link học sinh làm bài!");
+}
+
+function copyBoardTvLink() {
+  copyTextSafe(BOARD_TV_URL, "📺 Đã sao chép link BXH TV (?view=board)!");
+}
+
+document.addEventListener("keydown", function(e) {
+  if (e.key === "Escape") {
+    closeQrModal();
+    closeTeacherModal();
+  }
+});
+
 // Prefill safely on load
 window.addEventListener("DOMContentLoaded", function() {
   const ln = safeGet("vs10_last_name");
@@ -2396,6 +2767,8 @@ window.addEventListener("DOMContentLoaded", function() {
     const sp = new URLSearchParams(window.location.search);
     if (sp.get("view") === "board" || window.location.hash === "#board") {
       openBoardScreen(sp.get("class") || "");
+    } else if (sp.get("view") === "qr" || window.location.hash === "#qr") {
+      openQrModal(true);
     }
   } catch (e) {}
 });
