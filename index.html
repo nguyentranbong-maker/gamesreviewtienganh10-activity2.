@@ -306,6 +306,72 @@
     background: rgba(34, 197, 94, 0.16); color: #bbf7d0; border-color: rgba(34, 197, 94, 0.4);
   }
 
+
+  /* Live Team Average Card on Result Screen */
+  .live-team-card {
+    background: linear-gradient(145deg, rgba(15, 23, 42, 0.92), rgba(23, 37, 84, 0.85));
+    border: 1.5px solid rgba(245, 158, 11, 0.45);
+    border-radius: 16px;
+    padding: 13px 13px 11px;
+    margin-bottom: 13px;
+    text-align: left;
+  }
+  .ltc-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    margin-bottom: 9px;
+  }
+  .ltc-title {
+    font-size: 0.92rem; font-weight: 900; color: #fbbf24;
+  }
+  .ltc-refresh {
+    border: 1px solid rgba(147, 197, 253, 0.4);
+    background: rgba(59, 130, 246, 0.16);
+    color: #dbeafe;
+    border-radius: 9px;
+    padding: 5px 10px;
+    font-size: 0.78rem; font-weight: 800;
+    cursor: pointer;
+  }
+  .ltc-refresh:active { transform: scale(0.95); }
+  .ltc-refresh:disabled { opacity: 0.55; cursor: default; }
+  .ltc-my-highlight {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1.5px solid var(--team-color);
+    border-radius: 12px;
+    padding: 9px 7px;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+  .ltc-my-val { font-size: 1.24rem; font-weight: 900; color: #fff; line-height: 1.1; }
+  .ltc-my-lbl { font-size: 0.7rem; color: #cbd5e1; margin-top: 2px; }
+  .ltc-bars { display: flex; flex-direction: column; gap: 7px; }
+  .ltc-row {
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 10px;
+    padding: 7px 9px;
+  }
+  .ltc-row.is-mine {
+    border-color: var(--team-color);
+    background: rgba(245, 158, 11, 0.1);
+  }
+  .ltc-row-top {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.82rem; font-weight: 800; margin-bottom: 4px;
+  }
+  .ltc-track {
+    width: 100%; height: 7px; border-radius: 99px;
+    background: rgba(255, 255, 255, 0.1); overflow: hidden;
+  }
+  .ltc-fill {
+    height: 100%; border-radius: 99px;
+    transition: width 0.45s ease;
+  }
+  .ltc-note {
+    font-size: 0.75rem; color: #94a3b8; text-align: center; margin-top: 8px; line-height: 1.35;
+  }
+
   .result-actions { display: flex; flex-direction: column; gap: 9px; margin-bottom: 16px; }
 
   .review-head {
@@ -358,6 +424,183 @@
     display: none; z-index: 200; box-shadow: 0 8px 24px rgba(0,0,0,0.5); text-align: center;
     max-width: 90%;
   }
+
+  /* Expanded layout when viewing the Live 4-Team Scoreboard screen */
+  body.board-mode .app {
+    max-width: 1200px;
+  }
+  .btn-board-entry {
+    width: 100%;
+    margin-top: 9px;
+    border: 1.5px solid rgba(34, 211, 238, 0.55);
+    border-radius: 14px;
+    padding: 12px 16px;
+    font-size: 0.96rem;
+    font-weight: 900;
+    color: #cffafe;
+    background: rgba(34, 211, 238, 0.14);
+    cursor: pointer;
+    transition: transform 0.12s, background 0.15s;
+  }
+  .btn-board-entry:active { transform: scale(0.97); }
+  .btn-board-entry:hover { background: rgba(34, 211, 238, 0.24); }
+
+  /* Upgrade Result Screen Live Team Card to 2x2 (Tổng điểm + Điểm TB + Bạn đã nộp + Hạng) */
+  .ltc-sort-row {
+    display: inline-flex; gap: 3px;
+    background: rgba(2, 6, 23, 0.65);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 9px; padding: 2px;
+    margin-bottom: 9px;
+  }
+  .ltc-sort-btn {
+    border: none; background: transparent; color: #cbd5e1;
+    padding: 4px 10px; border-radius: 7px;
+    font-size: 0.74rem; font-weight: 800; cursor: pointer;
+  }
+  .ltc-sort-btn.active { background: #f59e0b; color: #0f172a; }
+  .ltc-row-sub {
+    font-size: 0.74rem; color: #94a3b8; font-weight: 700; margin-top: 3px;
+    display: flex; justify-content: space-between;
+  }
+  .ltc-open-full {
+    width: 100%; margin-top: 9px;
+    border: 1px solid rgba(34, 211, 238, 0.45);
+    background: rgba(34, 211, 238, 0.14);
+    color: #a5f3fc; border-radius: 10px;
+    padding: 8px 10px; font-size: 0.82rem; font-weight: 800;
+    cursor: pointer;
+  }
+  .ltc-open-full:active { transform: scale(0.97); }
+
+  /* Full Screen 4: In-App Live 4-Team Scoreboard */
+  .bd-topbar {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 10px;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1.5px solid rgba(148, 197, 255, 0.24);
+    border-radius: 18px; padding: 12px 15px; margin-bottom: 12px;
+  }
+  .bd-title h2 { margin: 0; font-size: 1.24rem; font-weight: 900; color: #fbbf24; }
+  .bd-title p { margin: 2px 0 0; font-size: 0.8rem; color: #93c5fd; font-weight: 600; }
+  .bd-controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .bd-chip {
+    border: 1.5px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.08);
+    color: #f1f5f9; border-radius: 9px;
+    padding: 6px 11px; font-size: 0.82rem; font-weight: 800;
+    cursor: pointer;
+  }
+  .bd-chip.active { background: #f59e0b; color: #0f172a; border-color: #f59e0b; }
+  .bd-chip.live-on { background: rgba(34,197,94,0.22); border-color: #22c55e; color: #bbf7d0; }
+  .bd-chip.demo-on { background: rgba(167,139,250,0.26); border-color: #a78bfa; color: #ede9fe; }
+
+  .bd-kpis {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px;
+  }
+  .bd-kpi {
+    background: rgba(30, 41, 59, 0.92);
+    border: 1.5px solid rgba(148, 197, 255, 0.2);
+    border-radius: 15px; padding: 11px 13px; text-align: center;
+  }
+  .bd-kpi-val { font-size: 1.55rem; font-weight: 900; color: #fff; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .bd-kpi-lbl { font-size: 0.74rem; color: #94a3b8; font-weight: 700; margin-top: 3px; }
+
+  .bd-main {
+    display: grid; grid-template-columns: 1.5fr 0.8fr; gap: 13px; align-items: stretch;
+  }
+  .bd-panel {
+    background: rgba(30, 41, 59, 0.94);
+    border: 1.5px solid rgba(148, 197, 255, 0.22);
+    border-radius: 20px; padding: 16px;
+    display: flex; flex-direction: column;
+  }
+  .bd-panel-head {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 8px; margin-bottom: 12px;
+  }
+  .bd-panel-head h3 { margin: 0; font-size: 1.05rem; color: #fde68a; }
+  .bd-toggle-group {
+    display: inline-flex; gap: 3px; padding: 3px;
+    background: rgba(2, 6, 23, 0.6); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 9px;
+  }
+  .bd-tbtn {
+    border: none; background: transparent; color: #cbd5e1;
+    padding: 4px 9px; border-radius: 6px; font-size: 0.76rem; font-weight: 800;
+    cursor: pointer;
+  }
+  .bd-tbtn.active { background: #22d3ee; color: #052e38; }
+
+  .bd-bars { display: flex; flex-direction: column; gap: 11px; flex: 1; justify-content: center; }
+  .bd-team-card {
+    background: rgba(11, 18, 36, 0.88);
+    border: 2px solid rgba(255,255,255,0.12);
+    border-left: 7px solid var(--tc);
+    border-radius: 16px; padding: 12px 15px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .bd-team-card.rank-1 {
+    border-color: #f59e0b; border-left-color: #f59e0b;
+    box-shadow: 0 0 22px rgba(245, 158, 11, 0.24);
+  }
+  .bd-tc-top {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    margin-bottom: 8px; flex-wrap: wrap;
+  }
+  .bd-tc-left { display: flex; align-items: center; gap: 10px; }
+  .bd-tc-rank { font-size: 1.55rem; font-weight: 900; min-width: 36px; text-align: center; }
+  .bd-tc-name { font-size: 1.2rem; font-weight: 900; color: #fff; }
+  .bd-tc-sub { font-size: 0.8rem; color: #cbd5e1; font-weight: 700; margin-top: 2px; }
+  .bd-tc-scores { display: flex; gap: 12px; align-items: baseline; }
+  .bd-score-box { text-align: right; }
+  .bd-score-big { font-size: 1.85rem; font-weight: 900; color: #fbbf24; line-height: 1; font-variant-numeric: tabular-nums; }
+  .bd-score-sm { font-size: 1.08rem; font-weight: 800; color: #67e8f9; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .bd-score-lbl { font-size: 0.68rem; color: #94a3b8; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px; }
+  .bd-track {
+    width: 100%; height: 13px; border-radius: 99px;
+    background: rgba(255,255,255,0.1); overflow: hidden;
+  }
+  .bd-fill { height: 100%; border-radius: 99px; transition: width 0.5s ease; }
+
+  .bd-top-list { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .bd-stu {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: rgba(11, 18, 36, 0.78);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px; padding: 9px 11px;
+  }
+  .bd-stu-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .bd-stu-pos { font-size: 1.15rem; font-weight: 900; width: 26px; text-align: center; }
+  .bd-stu-name { font-size: 0.92rem; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bd-stu-meta { font-size: 0.74rem; color: #94a3b8; font-weight: 700; }
+  .bd-stu-score { font-size: 1.18rem; font-weight: 900; color: #4ade80; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+
+  .bd-status {
+    margin-top: 10px; font-size: 0.78rem; color: #cbd5e1;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+    padding: 0 4px;
+  }
+  .bd-dot {
+    display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+    background: #22c55e; margin-right: 5px; box-shadow: 0 0 7px #22c55e;
+  }
+  .bd-dot.paused { background: #94a3b8; box-shadow: none; }
+  .bd-dot.err { background: #ef4444; box-shadow: 0 0 7px #ef4444; }
+  .bd-empty {
+    text-align: center; padding: 20px 12px; color: #cbd5e1; font-size: 0.88rem; line-height: 1.5;
+    border: 1.5px dashed rgba(255,255,255,0.18); border-radius: 13px;
+  }
+
+  @media (max-width: 860px) {
+    .bd-main { grid-template-columns: 1fr; }
+    .bd-kpis { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 480px) {
+    .bd-score-big { font-size: 1.45rem; }
+    .bd-tc-name { font-size: 1.05rem; }
+  }
+
   #confetti {
     position: fixed; inset: 0; pointer-events: none; z-index: 150; display: none;
   }
@@ -375,6 +618,7 @@
     <div class="top-mini">
       <span class="school-pill">📚 English 10 • Activity 2 (Team Battle)</span>
       <div style="display:flex; gap:6px;">
+        <button type="button" class="icon-btn" onclick="openBoardScreen()" style="border-color:#22d3ee; color:#a5f3fc;">🏆 BXH</button>
         <button type="button" class="icon-btn" id="soundBtn1" onclick="toggleSound()">🔊</button>
         <button type="button" class="icon-btn" onclick="openTeacherModal()">⚙️ GV</button>
       </div>
@@ -430,6 +674,7 @@
       <div class="err-msg" id="startErr">Vui lòng chọn Đội, nhập Họ tên và Lớp!</div>
 
       <button type="button" class="btn-primary" onclick="startQuiz()">🚀 BẮT ĐẦU GHI ĐIỂM CHO ĐỘI</button>
+      <button type="button" class="btn-board-entry" onclick="openBoardScreen()">🏆 XEM TỔNG ĐIỂM &amp; TB 4 ĐỘI (LIVE)</button>
     </div>
   </section>
 
@@ -513,6 +758,40 @@
 
       <div class="sync-badge" id="syncBadge">☁️ Đang gửi điểm về bảng tổng hợp của GV...</div>
 
+      <div class="live-team-card" id="liveTeamCard" style="display:none;">
+        <div class="ltc-head">
+          <span class="ltc-title" id="ltcTitle">🏆 Tổng điểm &amp; TB 4 Đội (Live)</span>
+          <button type="button" class="ltc-refresh" id="ltcRefreshBtn" onclick="fetchTeamLeaderboard(true)">🔄 Cập nhật</button>
+        </div>
+        <div style="text-align:center;">
+          <div class="ltc-sort-row">
+            <button type="button" class="ltc-sort-btn active" id="ltcSortSum" onclick="setSortMetric('sum')">Xếp theo Tổng điểm</button>
+            <button type="button" class="ltc-sort-btn" id="ltcSortAvg" onclick="setSortMetric('avg')">Xếp theo Điểm TB</button>
+          </div>
+        </div>
+        <div class="ltc-my-highlight" id="ltcMyBox" style="grid-template-columns: repeat(2, 1fr); gap: 8px;">
+          <div>
+            <div class="ltc-my-val" id="ltcMySum" style="color:#fbbf24;">--</div>
+            <div class="ltc-my-lbl">Tổng điểm Đội em</div>
+          </div>
+          <div>
+            <div class="ltc-my-val" id="ltcMyAvg" style="color:#67e8f9;">--</div>
+            <div class="ltc-my-lbl">Điểm TB Đội em (/10)</div>
+          </div>
+          <div>
+            <div class="ltc-my-val" id="ltcMyCount">--</div>
+            <div class="ltc-my-lbl">Bạn đã nộp</div>
+          </div>
+          <div>
+            <div class="ltc-my-val" id="ltcMyRank">--</div>
+            <div class="ltc-my-lbl">Xếp hạng</div>
+          </div>
+        </div>
+        <div class="ltc-bars" id="ltcBars"></div>
+        <button type="button" class="ltc-open-full" onclick="openBoardScreen(lastResultSummary ? lastResultSummary.rawClass : '')">📺 Mở Bảng xếp hạng 4 Đội toàn màn hình</button>
+        <div class="ltc-note" id="ltcNote">Tự cập nhật khi các bạn cùng đội nộp bài xong.</div>
+      </div>
+
       <div class="result-actions">
         <button type="button" class="btn-primary" onclick="copyResultText()">📋 Sao chép kết quả gửi Zalo / GV</button>
         <button type="button" class="btn-secondary" id="resendBtn" style="display:none;" onclick="resendToSheet()">☁️ Gửi lại điểm lên Google Sheets</button>
@@ -529,6 +808,79 @@
         </div>
       </div>
       <div class="review-list" id="reviewList"></div>
+    </div>
+  </section>
+
+  <!-- SCREEN 4: LIVE 4-TEAM SCOREBOARD (NO NEED TO OPEN GOOGLE SHEETS) -->
+  <section class="screen" id="screenBoard">
+    <div class="bd-topbar">
+      <div class="bd-title">
+        <h2>🏆 BẢNG TỔNG ĐIỂM 4 ĐỘI (TRỰC TIẾP)</h2>
+        <p>Tự động lấy dữ liệu nộp bài từ tất cả điện thoại • Không cần mở Google Sheets</p>
+      </div>
+      <div class="bd-controls">
+        <button type="button" class="bd-chip active" data-bcls="10A8" onclick="setBoardClass('10A8', this)">10A8</button>
+        <button type="button" class="bd-chip" data-bcls="10A1" onclick="setBoardClass('10A1', this)">10A1</button>
+        <button type="button" class="bd-chip" data-bcls="10A5" onclick="setBoardClass('10A5', this)">10A5</button>
+        <button type="button" class="bd-chip" data-bcls="ALL" onclick="setBoardClass('ALL', this)">Tất cả</button>
+        <button type="button" class="bd-chip live-on" id="bdAutoBtn" onclick="toggleBoardAuto()">⏸ Tự động 5s</button>
+        <button type="button" class="bd-chip" onclick="fetchFullBoard(true)">🔄 Làm mới</button>
+        <button type="button" class="bd-chip" id="bdDemoBtn" onclick="toggleBoardDemo()">🧪 Demo</button>
+        <button type="button" class="bd-chip" onclick="toggleBoardFullscreen()">⛶</button>
+        <button type="button" class="bd-chip" onclick="closeBoardScreen()">← Quay lại</button>
+      </div>
+    </div>
+
+    <div class="bd-kpis">
+      <div class="bd-kpi">
+        <div class="bd-kpi-val" id="bdKpiClass" style="color:#fbbf24;">10A8</div>
+        <div class="bd-kpi-lbl">Lớp đang xem</div>
+      </div>
+      <div class="bd-kpi">
+        <div class="bd-kpi-val" id="bdKpiSubs">0</div>
+        <div class="bd-kpi-lbl" id="bdKpiSubsLbl">Tổng lượt nộp</div>
+      </div>
+      <div class="bd-kpi">
+        <div class="bd-kpi-val" id="bdKpiAvg" style="color:#67e8f9;">–</div>
+        <div class="bd-kpi-lbl">Điểm TB lớp / 10</div>
+      </div>
+      <div class="bd-kpi">
+        <div class="bd-kpi-val" id="bdKpiLeader" style="color:#4ade80;">–</div>
+        <div class="bd-kpi-lbl">Đội đang dẫn đầu</div>
+      </div>
+    </div>
+
+    <div class="bd-main">
+      <div class="bd-panel">
+        <div class="bd-panel-head">
+          <h3>📊 Bảng xếp hạng 4 Đội</h3>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <div class="bd-toggle-group" title="Xếp hạng theo Tổng điểm hoặc Điểm TB">
+              <button type="button" class="bd-tbtn active" id="bdSortSum" onclick="setSortMetric('sum')">Tổng điểm</button>
+              <button type="button" class="bd-tbtn" id="bdSortAvg" onclick="setSortMetric('avg')">Điểm TB</button>
+            </div>
+            <div class="bd-toggle-group" title="Lọc nếu học sinh làm lại nhiều lần">
+              <button type="button" class="bd-tbtn active" id="bdDedupAll" onclick="setBoardDedup('none')">Tất cả lượt</button>
+              <button type="button" class="bd-tbtn" id="bdDedupLatest" onclick="setBoardDedup('latest')">Mới nhất</button>
+              <button type="button" class="bd-tbtn" id="bdDedupBest" onclick="setBoardDedup('best')">Cao nhất</button>
+            </div>
+          </div>
+        </div>
+        <div class="bd-bars" id="bdBars"></div>
+      </div>
+
+      <div class="bd-panel">
+        <div class="bd-panel-head">
+          <h3>⭐ Top 5 Cá nhân</h3>
+          <span style="font-size:0.74rem; color:#94a3b8; font-weight:700;">Điểm cao → nhanh</span>
+        </div>
+        <div class="bd-top-list" id="bdTopList"></div>
+      </div>
+    </div>
+
+    <div class="bd-status">
+      <span id="bdStatusText"><span class="bd-dot"></span>Đang tải dữ liệu...</span>
+      <span id="bdRuleNote">Xếp theo: Tổng điểm cao nhất → Điểm TB cao nhất → Số bạn nộp</span>
     </div>
   </section>
 
@@ -569,6 +921,7 @@
       <div class="team-stats-box" id="localTeamSummary"></div>
 
       <div style="display:flex; flex-direction:column; gap:8px; margin-top:14px;">
+        <button type="button" class="btn-board-entry" style="margin-top:0;" onclick="closeTeacherModal(); openBoardScreen();">🏆 Mở Bảng Tổng điểm 4 Đội (Live)</button>
         <button type="button" class="btn-primary" onclick="saveTeacherSettings()">💾 Lưu cài đặt</button>
         <button type="button" class="btn-secondary" onclick="testGoogleSheet()" style="border-color:#22c55e; color:#86efac;">🧪 Gửi thử 1 dòng mẫu (Team 1) vào Sheets</button>
         <button type="button" class="btn-secondary" onclick="exportLocalCSV()">📥 Xuất kết quả máy này (Excel CSV)</button>
@@ -901,6 +1254,8 @@ function showScreen(id) {
     s.classList.remove("active");
   });
   document.getElementById(id).classList.add("active");
+  document.body.classList.toggle("board-mode", id === "screenBoard");
+  if (id !== "screenBoard") stopBoardPolling();
   try { window.scrollTo(0, 0); } catch (e) {}
 }
 
@@ -1322,6 +1677,8 @@ function sendToGoogleSheet(rec) {
   }
   badge.className = "sync-badge";
   badge.innerText = "☁️ Đang gửi điểm " + rec.team + " lên Google Sheets...";
+  const ltc = document.getElementById("liveTeamCard");
+  if (ltc) ltc.style.display = "none";
   if (resendBtn) resendBtn.style.display = "none";
 
   const fullGetUrl = url + (url.indexOf("?") === -1 ? "?" : "&") + buildSaveQuery(rec);
@@ -1334,6 +1691,11 @@ function sendToGoogleSheet(rec) {
       if (parsed && parsed.status === "ok") {
         badge.className = "sync-badge ok";
         badge.innerText = "✅ Đã ghi thành công vào dòng " + parsed.row + " (" + (parsed.sheetName || "Google Sheets") + ")!";
+        if (parsed.teams && Array.isArray(parsed.teams)) {
+          renderLiveTeamBoard(parsed, rec.team, rec.rawClass);
+        } else {
+          showLiveTeamUpgradeHint();
+        }
       } else if (parsed && parsed.status === "error") {
         badge.className = "sync-badge";
         badge.innerText = "❌ Lỗi Apps Script: " + parsed.message;
@@ -1361,6 +1723,423 @@ function sendToGoogleSheet(rec) {
 
 function resendToSheet() {
   if (lastResultSummary) sendToGoogleSheet(lastResultSummary);
+}
+
+const TEAM_COLORS_MAP = {
+  "Team 1": { color: "#ef4444", icon: "🔴" },
+  "Team 2": { color: "#3b82f6", icon: "🔵" },
+  "Team 3": { color: "#22c55e", icon: "🟢" },
+  "Team 4": { color: "#eab308", icon: "🟡" }
+};
+
+let sortMetric = "sum";       // "sum" (Tổng điểm) | "avg" (Điểm TB)
+let boardClass = "10A8";
+let boardDedup = "none";      // "none" | "latest" | "best"
+let boardAutoOn = true;
+let boardDemoOn = false;
+let boardPollId = null;
+let boardPrevScreen = "screenStart";
+let lastBoardPayload = null;
+
+function escHtml(s) {
+  return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function rankTeamsByMetric(teamArr, metric) {
+  const list = (teamArr || []).map(function(t) {
+    return {
+      team: t.team,
+      count: Number(t.count || 0),
+      sum: Number(t.sum || 0),
+      avg: Number(t.avg || 0),
+      rank: 0
+    };
+  });
+  list.sort(function(a, b) {
+    const ha = a.count > 0 ? 1 : 0;
+    const hb = b.count > 0 ? 1 : 0;
+    if (hb !== ha) return hb - ha;
+    if (metric === "sum") {
+      if (b.sum !== a.sum) return b.sum - a.sum;
+      if (b.avg !== a.avg) return b.avg - a.avg;
+      return b.count - a.count;
+    } else {
+      if (b.avg !== a.avg) return b.avg - a.avg;
+      if (b.count !== a.count) return b.count - a.count;
+      return b.sum - a.sum;
+    }
+  });
+  let rankIdx = 0;
+  for (let i = 0; i < list.length; i++) {
+    if (list[i].count <= 0) { list[i].rank = 0; continue; }
+    if (rankIdx === 0) { list[i].rank = 1; rankIdx = 1; continue; }
+    const prev = list[i - 1];
+    const tied = (metric === "sum")
+      ? (list[i].sum === prev.sum && list[i].avg === prev.avg)
+      : (list[i].avg === prev.avg && list[i].count === prev.count && list[i].sum === prev.sum);
+    list[i].rank = tied ? prev.rank : (i + 1);
+  }
+  return list;
+}
+
+function setSortMetric(metric) {
+  sortMetric = metric === "avg" ? "avg" : "sum";
+  const a = document.getElementById("ltcSortSum");
+  const b = document.getElementById("ltcSortAvg");
+  if (a) a.classList.toggle("active", sortMetric === "sum");
+  if (b) b.classList.toggle("active", sortMetric === "avg");
+  const c = document.getElementById("bdSortSum");
+  const d = document.getElementById("bdSortAvg");
+  if (c) c.classList.toggle("active", sortMetric === "sum");
+  if (d) d.classList.toggle("active", sortMetric === "avg");
+  const noteEl = document.getElementById("bdRuleNote");
+  if (noteEl) {
+    noteEl.innerText = sortMetric === "sum"
+      ? "Xếp theo: Tổng điểm cao nhất → Điểm TB cao nhất → Số bạn nộp"
+      : "Xếp theo: Điểm TB cao nhất → Số bạn nộp → Tổng điểm cao nhất";
+  }
+  if (lastBoardPayload && lastResultSummary && document.getElementById("liveTeamCard").style.display !== "none") {
+    renderLiveTeamBoard(lastBoardPayload, lastResultSummary.team, lastResultSummary.rawClass);
+  }
+  if (document.getElementById("screenBoard").classList.contains("active")) {
+    if (boardDemoOn) renderFullBoard(buildDemoBoardData());
+    else if (lastBoardPayload) renderFullBoard(lastBoardPayload);
+  }
+}
+
+function showLiveTeamUpgradeHint() {
+  const card = document.getElementById("liveTeamCard");
+  if (!card) return;
+  card.style.display = "block";
+  document.getElementById("ltcTitle").innerText = "🏆 Tổng điểm & TB 4 Đội (Live)";
+  document.getElementById("ltcMyBox").style.display = "none";
+  document.getElementById("ltcBars").innerHTML = "";
+  document.getElementById("ltcNote").innerText = "Điểm của em đã gửi về bảng GV. Khi cô cập nhật mã Apps Script mới (triển khai Phiên bản mới), tổng điểm 4 đội sẽ hiện ngay tại đây!";
+}
+
+function renderLiveTeamBoard(data, myTeam, myClass) {
+  const card = document.getElementById("liveTeamCard");
+  if (!card || !data || !Array.isArray(data.teams)) return;
+  lastBoardPayload = data;
+  card.style.display = "block";
+  document.getElementById("ltcMyBox").style.display = "grid";
+
+  const clsLbl = (data.classFilter && data.classFilter !== "ALL") ? ("Lớp " + data.classFilter) : (myClass ? ("Lớp " + myClass) : "Toàn bảng");
+  document.getElementById("ltcTitle").innerText = "🏆 4 Đội • " + clsLbl;
+
+  const sorted = rankTeamsByMetric(data.teams, sortMetric);
+  const maxSum = Math.max(10, sorted.reduce(function(m, x) { return Math.max(m, x.sum); }, 0));
+
+  const mine = sorted.find(function(x) { return x.team === myTeam; });
+  if (mine) {
+    document.getElementById("ltcMySum").innerText = mine.count > 0 ? mine.sum.toFixed(1) : "–";
+    document.getElementById("ltcMyAvg").innerText = mine.count > 0 ? mine.avg.toFixed(2) : "–";
+    document.getElementById("ltcMyCount").innerText = String(mine.count);
+    document.getElementById("ltcMyRank").innerText = mine.count > 0 ? ("#" + mine.rank) : "–";
+  }
+
+  const barsEl = document.getElementById("ltcBars");
+  barsEl.innerHTML = "";
+  sorted.forEach(function(t) {
+    const meta = TEAM_COLORS_MAP[t.team] || { color: "#f59e0b", icon: "🚩" };
+    const isMine = t.team === myTeam;
+    const pct = t.count > 0
+      ? Math.max(5, Math.min(100, sortMetric === "sum" ? (t.sum / maxSum) * 100 : (t.avg / 10) * 100))
+      : 0;
+    const rankStr = t.count > 0 ? (t.rank === 1 ? "🥇" : (t.rank === 2 ? "🥈" : (t.rank === 3 ? "🥉" : "#" + t.rank))) : "–";
+    const rightMain = t.count > 0
+      ? (sortMetric === "sum" ? ("Tổng: " + t.sum.toFixed(1) + " đ") : ("TB: " + t.avg.toFixed(2) + " / 10"))
+      : "Chưa nộp";
+    const subLeft = t.count > 0 ? (t.count + " bạn đã nộp") : "0 bài";
+    const subRight = t.count > 0
+      ? (sortMetric === "sum" ? ("TB: " + t.avg.toFixed(2) + "/10") : ("Tổng: " + t.sum.toFixed(1) + " đ"))
+      : "";
+    const row = document.createElement("div");
+    row.className = "ltc-row" + (isMine ? " is-mine" : "");
+    row.innerHTML =
+      '<div class="ltc-row-top">' +
+        '<span>' + rankStr + ' ' + meta.icon + ' ' + t.team + (isMine ? ' <span style="color:#fbbf24;">(Đội em)</span>' : '') + '</span>' +
+        '<span style="color:' + (sortMetric === "sum" ? "#fbbf24" : "#67e8f9") + ';">' + rightMain + '</span>' +
+      '</div>' +
+      '<div class="ltc-track"><div class="ltc-fill" style="width:' + pct + '%; background:' + meta.color + ';"></div></div>' +
+      '<div class="ltc-row-sub"><span>' + subLeft + '</span><span>' + subRight + '</span></div>';
+    barsEl.appendChild(row);
+  });
+
+  const nowStr = new Date().toLocaleTimeString("vi-VN");
+  const totN = typeof data.totalSubmissions === "number" ? data.totalSubmissions : "";
+  document.getElementById("ltcNote").innerText = "Cập nhật lúc " + nowStr + (totN !== "" ? (" • Tổng " + totN + " lượt nộp") : "") + " • Bấm 🔄 khi có bạn nộp thêm!";
+}
+
+function fetchTeamLeaderboard(showFeedback) {
+  const url = getScriptUrl().trim();
+  if (!url || !lastResultSummary) return;
+  const btn = document.getElementById("ltcRefreshBtn");
+  if (btn) { btn.disabled = true; btn.innerText = "⏳ Đang tải..."; }
+  const params = new URLSearchParams();
+  params.append("action", "leaderboard");
+  params.append("class", lastResultSummary.rawClass || "");
+  params.append("t", String(Date.now()));
+  const fullUrl = url + (url.indexOf("?") === -1 ? "?" : "&") + params.toString();
+
+  fetch(fullUrl, { method: "GET", redirect: "follow" })
+    .then(function(res) { return res.text(); })
+    .then(function(txt) {
+      let parsed = null;
+      try { parsed = JSON.parse(txt); } catch (e) {}
+      if (parsed && parsed.status === "ok" && Array.isArray(parsed.teams)) {
+        renderLiveTeamBoard(parsed, lastResultSummary.team, lastResultSummary.rawClass);
+        if (showFeedback) showToast("🔄 Đã cập nhật tổng điểm 4 đội!");
+      } else {
+        showLiveTeamUpgradeHint();
+        if (showFeedback) showToast("⚠️ Apps Script chưa cập nhật hàm leaderboard mới!");
+      }
+    })
+    .catch(function() {
+      if (showFeedback) showToast("⚠️ Không kết nối được bảng điểm (kiểm tra mạng).");
+    })
+    .finally(function() {
+      if (btn) { btn.disabled = false; btn.innerText = "🔄 Cập nhật"; }
+    });
+}
+
+/* --- FULL IN-APP LIVE 4-TEAM SCOREBOARD (SCREEN 4) --- */
+function openBoardScreen(preferredClass) {
+  const cur = document.querySelector(".screen.active");
+  if (cur && cur.id !== "screenBoard") boardPrevScreen = cur.id;
+  if (preferredClass) {
+    const up = String(preferredClass).trim().toUpperCase();
+    if (["10A8", "10A1", "10A5", "ALL"].indexOf(up) !== -1) boardClass = up;
+  }
+  document.querySelectorAll("[data-bcls]").forEach(function(b) {
+    b.classList.toggle("active", b.getAttribute("data-bcls") === boardClass);
+  });
+  document.getElementById("bdKpiClass").innerText = boardClass === "ALL" ? "Tất cả" : boardClass;
+  showScreen("screenBoard");
+  if (boardDemoOn) {
+    renderFullBoard(buildDemoBoardData());
+  } else {
+    fetchFullBoard(false);
+    if (boardAutoOn) startBoardPolling();
+  }
+}
+
+function closeBoardScreen() {
+  stopBoardPolling();
+  showScreen(boardPrevScreen || "screenStart");
+}
+
+function setBoardClass(cls, btn) {
+  boardClass = cls;
+  document.querySelectorAll("[data-bcls]").forEach(function(b) { b.classList.remove("active"); });
+  if (btn) btn.classList.add("active");
+  document.getElementById("bdKpiClass").innerText = cls === "ALL" ? "Tất cả" : cls;
+  if (boardDemoOn) renderFullBoard(buildDemoBoardData());
+  else fetchFullBoard(false);
+}
+
+function setBoardDedup(mode) {
+  boardDedup = mode;
+  document.getElementById("bdDedupAll").classList.toggle("active", mode === "none");
+  document.getElementById("bdDedupLatest").classList.toggle("active", mode === "latest");
+  document.getElementById("bdDedupBest").classList.toggle("active", mode === "best");
+  if (boardDemoOn) renderFullBoard(buildDemoBoardData());
+  else fetchFullBoard(false);
+}
+
+function toggleBoardAuto() {
+  boardAutoOn = !boardAutoOn;
+  const btn = document.getElementById("bdAutoBtn");
+  btn.innerText = boardAutoOn ? "⏸ Tự động 5s" : "▶ Tự động 5s";
+  btn.classList.toggle("live-on", boardAutoOn);
+  if (boardAutoOn && !boardDemoOn) {
+    startBoardPolling();
+    fetchFullBoard(false);
+  } else {
+    stopBoardPolling();
+    if (!boardDemoOn) setBoardStatus("Đã tạm dừng tự làm mới.", "paused");
+  }
+}
+
+function toggleBoardDemo() {
+  boardDemoOn = !boardDemoOn;
+  const btn = document.getElementById("bdDemoBtn");
+  btn.classList.toggle("demo-on", boardDemoOn);
+  btn.innerText = boardDemoOn ? "✖ Tắt Demo" : "🧪 Demo";
+  if (boardDemoOn) {
+    stopBoardPolling();
+    renderFullBoard(buildDemoBoardData());
+    setBoardStatus("Đang xem dữ liệu mẫu (Demo) — bấm 'Tắt Demo' để nối dữ liệu thật!", "paused");
+  } else {
+    if (boardAutoOn) startBoardPolling();
+    fetchFullBoard(false);
+  }
+}
+
+function startBoardPolling() {
+  stopBoardPolling();
+  boardPollId = setInterval(function() {
+    if (boardAutoOn && !boardDemoOn && !document.hidden && document.getElementById("screenBoard").classList.contains("active")) {
+      fetchFullBoard(false);
+    }
+  }, 5000);
+}
+
+function stopBoardPolling() {
+  if (boardPollId) { clearInterval(boardPollId); boardPollId = null; }
+}
+
+function setBoardStatus(msg, state) {
+  const cls = state === "err" ? "bd-dot err" : (state === "paused" ? "bd-dot paused" : "bd-dot");
+  document.getElementById("bdStatusText").innerHTML = '<span class="' + cls + '"></span>' + msg;
+}
+
+function toggleBoardFullscreen() {
+  try {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+    else document.exitFullscreen();
+  } catch (e) {}
+}
+
+function buildDemoBoardData() {
+  return {
+    status: "ok",
+    classFilter: boardClass,
+    dedupMode: boardDedup,
+    totalSubmissions: 36,
+    classAvg: 8.38,
+    teams: [
+      { team: "Team 1", count: 10, sum: 84.7, avg: 8.47 },
+      { team: "Team 2", count: 9, sum: 81.3, avg: 9.03 },
+      { team: "Team 3", count: 9, sum: 70.2, avg: 7.80 },
+      { team: "Team 4", count: 8, sum: 65.4, avg: 8.18 }
+    ],
+    topStudents: [
+      { name: "Nguyễn Minh Anh", className: "10A8", team: "Team 2", score: 10.0, time: "02:41" },
+      { name: "Trần Gia Bảo", className: "10A8", team: "Team 1", score: 10.0, time: "03:05" },
+      { name: "Lê Thu Hà", className: "10A8", team: "Team 2", score: 9.3, time: "02:58" },
+      { name: "Phạm Đức Huy", className: "10A8", team: "Team 4", score: 9.3, time: "03:19" },
+      { name: "Vũ Khánh Linh", className: "10A8", team: "Team 3", score: 8.7, time: "03:12" }
+    ]
+  };
+}
+
+function renderFullBoard(data) {
+  if (!data || !Array.isArray(data.teams)) return;
+  const sorted = rankTeamsByMetric(data.teams, sortMetric);
+  const maxSum = Math.max(10, sorted.reduce(function(m, x) { return Math.max(m, x.sum); }, 0));
+
+  const totSubs = Number(data.totalSubmissions || 0);
+  document.getElementById("bdKpiSubs").innerText = String(totSubs);
+  document.getElementById("bdKpiSubsLbl").innerText = boardDedup === "none" ? "Tổng lượt nộp" : "Số HS tính điểm";
+  document.getElementById("bdKpiAvg").innerText = totSubs > 0 ? Number(data.classAvg || 0).toFixed(2) : "–";
+
+  const leader = sorted.find(function(t) { return t.count > 0; });
+  document.getElementById("bdKpiLeader").innerText = leader
+    ? ((TEAM_COLORS_MAP[leader.team] ? TEAM_COLORS_MAP[leader.team].icon : "🚩") + " " + leader.team)
+    : "–";
+
+  const barsEl = document.getElementById("bdBars");
+  barsEl.innerHTML = "";
+  const medals = { 1: "🥇", 2: "🥈", 3: "🥉", 4: "4" };
+
+  sorted.forEach(function(t) {
+    const meta = TEAM_COLORS_MAP[t.team] || { color: "#f59e0b", icon: "🚩" };
+    const pct = t.count > 0
+      ? Math.max(5, Math.min(100, sortMetric === "sum" ? (t.sum / maxSum) * 100 : (t.avg / 10) * 100))
+      : 0;
+    const isFirst = t.count > 0 && t.rank === 1;
+    const primaryBig = t.count > 0
+      ? (sortMetric === "sum" ? t.sum.toFixed(1) : t.avg.toFixed(2))
+      : "–";
+    const primaryLbl = sortMetric === "sum" ? "Tổng điểm" : "Điểm TB / 10";
+    const secVal = t.count > 0
+      ? (sortMetric === "sum" ? (t.avg.toFixed(2) + "/10") : (t.sum.toFixed(1) + " đ"))
+      : "–";
+    const secLbl = sortMetric === "sum" ? "Điểm TB" : "Tổng điểm";
+
+    const card = document.createElement("div");
+    card.className = "bd-team-card" + (isFirst ? " rank-1" : "");
+    card.style.setProperty("--tc", meta.color);
+    card.innerHTML =
+      '<div class="bd-tc-top">' +
+        '<div class="bd-tc-left">' +
+          '<div class="bd-tc-rank">' + (t.count > 0 ? (medals[t.rank] || t.rank) : "–") + '</div>' +
+          '<div>' +
+            '<div class="bd-tc-name">' + meta.icon + ' ' + escHtml(t.team) + '</div>' +
+            '<div class="bd-tc-sub">' + t.count + ' bạn đã nộp</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="bd-tc-scores">' +
+          '<div class="bd-score-box">' +
+            '<div class="bd-score-sm">' + secVal + '</div>' +
+            '<div class="bd-score-lbl">' + secLbl + '</div>' +
+          '</div>' +
+          '<div class="bd-score-box">' +
+            '<div class="bd-score-big">' + primaryBig + '</div>' +
+            '<div class="bd-score-lbl">' + primaryLbl + '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="bd-track"><div class="bd-fill" style="width:' + pct + '%; background:' + meta.color + ';"></div></div>';
+    barsEl.appendChild(card);
+  });
+
+  const topEl = document.getElementById("bdTopList");
+  const tops = data.topStudents || [];
+  if (!tops.length) {
+    topEl.innerHTML = '<div class="bd-empty">Chưa có bài nộp nào.<br>Học sinh quét QR nộp bài xong, tên và tổng điểm đội sẽ tự nhảy lên đây!</div>';
+  } else {
+    topEl.innerHTML = tops.map(function(s, i) {
+      const meta = TEAM_COLORS_MAP[s.team] || { color: "#f59e0b", icon: "🚩" };
+      const posIco = i === 0 ? "🥇" : (i === 1 ? "🥈" : (i === 2 ? "🥉" : "#" + (i + 1)));
+      return '<div class="bd-stu">' +
+        '<div class="bd-stu-left">' +
+          '<div class="bd-stu-pos">' + posIco + '</div>' +
+          '<div style="min-width:0;">' +
+            '<div class="bd-stu-name">' + escHtml(s.name) + '</div>' +
+            '<div class="bd-stu-meta">' + meta.icon + ' ' + escHtml(s.team) + (s.className ? ' • ' + escHtml(s.className) : '') + (s.time ? ' • ⏱ ' + escHtml(s.time) : '') + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="bd-stu-score">' + Number(s.score || 0).toFixed(1) + '</div>' +
+      '</div>';
+    }).join("");
+  }
+}
+
+function fetchFullBoard(manual) {
+  if (boardDemoOn) return;
+  const url = getScriptUrl().trim();
+  if (!url) {
+    setBoardStatus("Chưa có đường link Google Apps Script trong Cài đặt GV.", "err");
+    return;
+  }
+  const params = new URLSearchParams();
+  params.append("action", "leaderboard");
+  params.append("class", boardClass);
+  params.append("dedup", boardDedup);
+  params.append("t", String(Date.now()));
+  const fullUrl = url + (url.indexOf("?") === -1 ? "?" : "&") + params.toString();
+
+  fetch(fullUrl, { method: "GET", redirect: "follow" })
+    .then(function(res) { return res.text(); })
+    .then(function(txt) {
+      let parsed = null;
+      try { parsed = JSON.parse(txt); } catch (e) {}
+      if (parsed && parsed.status === "ok" && Array.isArray(parsed.teams)) {
+        lastBoardPayload = parsed;
+        renderFullBoard(parsed);
+        const nowStr = new Date().toLocaleTimeString("vi-VN");
+        setBoardStatus("Đang chạy trực tiếp • Cập nhật lúc " + nowStr + (manual ? " (thủ công)" : ""), "live");
+      } else {
+        setBoardStatus("Cần dán mã Apps Script mới & chọn Phiên bản mới (vẫn giữ nguyên link QR).", "err");
+        document.getElementById("bdBars").innerHTML =
+          '<div class="bd-empty">⚠️ Máy chủ Apps Script hiện tại chưa bật tính năng đọc <b>Tổng điểm 4 Đội</b>.<br><br>Cô chỉ cần cập nhật mã Apps Script 1 lần rồi chọn <b>Triển khai → Quản lý bản triển khai → Phiên bản mới</b> (link QR giữ nguyên).<br><br><button type="button" class="bd-chip demo-on" onclick="toggleBoardDemo()">🧪 Xem thử giao diện Demo</button></div>';
+      }
+    })
+    .catch(function() {
+      setBoardStatus("Không kết nối được mạng / Apps Script. Kiểm tra Wi-Fi hoặc quyền 'Bất kỳ ai'.", "err");
+    });
 }
 
 function renderReview(filter) {
@@ -1613,6 +2392,12 @@ window.addEventListener("DOMContentLoaded", function() {
       if (btn) pickTeam(lt, map[lt][0], map[lt][1], btn);
     }
   }
+  try {
+    const sp = new URLSearchParams(window.location.search);
+    if (sp.get("view") === "board" || window.location.hash === "#board") {
+      openBoardScreen(sp.get("class") || "");
+    }
+  } catch (e) {}
 });
 </script>
 <iframe name="gs_hidden_iframe" id="gs_hidden_iframe" style="display:none;"></iframe>
